@@ -26,6 +26,7 @@ data class Inntektsmelding(
     val aarsakInnsending: AarsakInnsending,
     val mottatt: OffsetDateTime,
     val vedtaksperiodeId: UUID? = null, // nullable for å støtte fisker og utenArbeidsforhold
+    val selvbestemtSituasjon: SelvbestemtSituasjon? = null,
 ) {
     @Serializable
     sealed class Type {
