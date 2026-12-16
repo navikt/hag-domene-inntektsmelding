@@ -1,8 +1,5 @@
 package no.nav.helsearbeidsgiver.domene.inntektsmelding.v1
 
-import kotlinx.serialization.Serializable
-
-@Serializable
 enum class SelvbestemtSituasjon {
     Under16DagerUtenOpptjeningstid,
     Over16DagerMedEgenmeldingsdager,

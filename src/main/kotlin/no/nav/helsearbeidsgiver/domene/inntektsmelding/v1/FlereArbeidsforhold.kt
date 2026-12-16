@@ -65,9 +65,9 @@ data class FlereArbeidsforhold(
             when (arbeidsforholdType) {
                 is ArbeidsforholdType.MedArbeidsforhold -> null
 
-                ArbeidsforholdType.Behandlingsdager,
-                ArbeidsforholdType.Fisker,
-                ArbeidsforholdType.UtenArbeidsforhold,
+                is ArbeidsforholdType.Behandlingsdager,
+                is ArbeidsforholdType.Fisker,
+                is ArbeidsforholdType.UtenArbeidsforhold,
                 -> FeiletValidering(Feilmelding.TEKNISK_FEIL)
             },
         )

@@ -9,7 +9,6 @@ import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.collections.shouldNotBeEmpty
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
-import io.kotest.matchers.string.shouldNotContain
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.MissingFieldException
 import kotlinx.serialization.json.jsonObject
@@ -199,7 +198,7 @@ class SkjemaInntektsmeldingSelvbestemtTest :
                     val skjema =
                         fulltSkjema().let {
                             it.copy(
-                                arbeidsforholdType = ArbeidsforholdType.Behandlingsdager,
+                                arbeidsforholdType = ArbeidsforholdType.Behandlingsdager(),
                                 agp =
                                     it.agp?.copy(
                                         perioder =
@@ -473,9 +472,9 @@ class SkjemaInntektsmeldingSelvbestemtTest :
                 context("flere arbeidsforhold uten arbeidsforholdstype 'med arbeidsforhold' er _ikke_ gyldig") {
                     withData(
                         nameFn = { "${it::class.simpleName}" },
-                        ArbeidsforholdType.Behandlingsdager,
-                        ArbeidsforholdType.Fisker,
-                        ArbeidsforholdType.UtenArbeidsforhold,
+                        ArbeidsforholdType.Behandlingsdager(),
+                        ArbeidsforholdType.Fisker(),
+                        ArbeidsforholdType.UtenArbeidsforhold(),
                     ) {
                         val skjema =
                             fulltSkjema().copy(
@@ -603,9 +602,9 @@ class SkjemaInntektsmeldingSelvbestemtTest :
                 withData(
                     nameFn = { "${it::class.simpleName}" },
                     ArbeidsforholdType.MedArbeidsforhold(vedtaksperiodeId),
-                    ArbeidsforholdType.Behandlingsdager,
-                    ArbeidsforholdType.Fisker,
-                    ArbeidsforholdType.UtenArbeidsforhold,
+                    ArbeidsforholdType.Behandlingsdager(),
+                    ArbeidsforholdType.Fisker(),
+                    ArbeidsforholdType.UtenArbeidsforhold(),
                 ) { arbeidsforholdType ->
                     val skjema = fulltSkjema().copy(arbeidsforholdType = arbeidsforholdType)
                     skjema.arbeidsforholdType shouldBe arbeidsforholdType
@@ -648,22 +647,25 @@ class SkjemaInntektsmeldingSelvbestemtTest :
                 im.flereArbeidsforhold shouldBe TestData.flereArbeidsforhold
             }
 
-            test(SkjemaInntektsmeldingSelvbestemt::selvbestemtSituasjon.name) {
-                val skjema = fulltSkjema().copy(selvbestemtSituasjon = SelvbestemtSituasjon.PapirSoeknad)
+            test("${SkjemaInntektsmeldingSelvbestemt::arbeidsforholdType.name} med ${ArbeidsforholdType::selvbestemtSituasjon.name}") {
+                val arbeidsforholdType = ArbeidsforholdType.Fisker(SelvbestemtSituasjon.PapirSoeknad)
+                val skjema = fulltSkjema().copy(arbeidsforholdType = arbeidsforholdType)
 
                 val json = skjema.toJson(SkjemaInntektsmeldingSelvbestemt.serializer()).toString()
-                json shouldContain "\"selvbestemtSituasjon\":\"PapirSoeknad\""
+                json shouldContain "\"arbeidsforholdType\":{\"type\":\"Fisker\",\"selvbestemtSituasjon\":\"PapirSoeknad\"}"
 
                 val im = json.fromJson(SkjemaInntektsmeldingSelvbestemt.serializer())
-                im.selvbestemtSituasjon shouldBe SelvbestemtSituasjon.PapirSoeknad
+                im.arbeidsforholdType shouldBe arbeidsforholdType
             }
 
-            test("${SkjemaInntektsmeldingSelvbestemt::selvbestemtSituasjon.name} mangler i gammel JSON") {
-                val json = fulltSkjema().toJson(SkjemaInntektsmeldingSelvbestemt.serializer()).toString()
-                json shouldNotContain SkjemaInntektsmeldingSelvbestemt::selvbestemtSituasjon.name
+            test("${SkjemaInntektsmeldingSelvbestemt::arbeidsforholdType.name} uten ${ArbeidsforholdType::selvbestemtSituasjon.name} i gammel JSON") {
+                val skjema = fulltSkjema().copy(arbeidsforholdType = ArbeidsforholdType.Fisker())
+
+                val json = skjema.toJson(SkjemaInntektsmeldingSelvbestemt.serializer()).toString()
+                json shouldContain "\"arbeidsforholdType\":{\"type\":\"Fisker\"}"
 
                 val im = json.fromJson(SkjemaInntektsmeldingSelvbestemt.serializer())
-                im.selvbestemtSituasjon shouldBe null
+                im.arbeidsforholdType.selvbestemtSituasjon shouldBe null
             }
         }
     })

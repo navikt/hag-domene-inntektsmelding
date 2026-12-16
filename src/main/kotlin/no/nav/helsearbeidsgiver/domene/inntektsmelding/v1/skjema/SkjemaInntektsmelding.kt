@@ -11,7 +11,6 @@ import no.nav.helsearbeidsgiver.domene.inntektsmelding.v1.Inntekt
 import no.nav.helsearbeidsgiver.domene.inntektsmelding.v1.Naturalytelse
 import no.nav.helsearbeidsgiver.domene.inntektsmelding.v1.Periode
 import no.nav.helsearbeidsgiver.domene.inntektsmelding.v1.Refusjon
-import no.nav.helsearbeidsgiver.domene.inntektsmelding.v1.SelvbestemtSituasjon
 import no.nav.helsearbeidsgiver.domene.inntektsmelding.v1.bestemmendeFravaersdag
 import no.nav.helsearbeidsgiver.domene.inntektsmelding.v1.utils.FeiletValidering
 import no.nav.helsearbeidsgiver.domene.inntektsmelding.v1.utils.Feilmelding
@@ -67,7 +66,6 @@ data class SkjemaInntektsmeldingSelvbestemt(
     val refusjon: Refusjon?,
     @EncodeDefault
     val flereArbeidsforhold: FlereArbeidsforhold? = null,
-    val selvbestemtSituasjon: SelvbestemtSituasjon? = null,
 ) {
     fun valider(): Set<String> =
         listOfNotNull(
