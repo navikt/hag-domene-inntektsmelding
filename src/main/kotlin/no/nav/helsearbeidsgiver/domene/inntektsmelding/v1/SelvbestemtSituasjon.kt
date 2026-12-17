@@ -13,22 +13,22 @@ enum class SelvbestemtSituasjon {
     Kontrollundersoekelse,
     IngenPasser,
     ArbeidIHelg,
-    TilbakeEtterPermitering,
+    TilbakeEtterPermittering,
 }
 
 fun SelvbestemtSituasjon.tekst(): String =
     when (this) {
-        SelvbestemtSituasjon.Under16DagerUtenOpptjeningstid -> "Fravær under 16 dager, ikke fire ukers opptjeningstid"
-        SelvbestemtSituasjon.Over16DagerMedEgenmeldingsdager -> "Fravær over 16 dager medregnet egenmeldingsdager"
-        SelvbestemtSituasjon.PapirSoeknad -> "Søknad om sykepenger på papir"
+        SelvbestemtSituasjon.Under16DagerUtenOpptjeningstid -> "Fraværet er under 16 dager og det er ikke fire ukers opptjeningstid"
+        SelvbestemtSituasjon.Over16DagerMedEgenmeldingsdager -> "Fraværet er over 16 dager når alle egenmeldingsdagene regnes med"
+        SelvbestemtSituasjon.PapirSoeknad -> "Den ansatte har sendt norsk eller utenlandsk søknad om sykepenger på papir"
         SelvbestemtSituasjon.KunBehandlingsdager -> "Arbeidsgiverperioden består kun av behandlingsdager"
-        SelvbestemtSituasjon.BehandlingsdagerMedAnnetSykefravaer -> "Arbeidsgiverperioden har behandlingsdager og annet sykefravær"
+        SelvbestemtSituasjon.BehandlingsdagerMedAnnetSykefravaer -> "Arbeidsgiverperioden består av en kombinasjon av behandlingsdager og annet sykefravær"
         SelvbestemtSituasjon.Reisetilskudd -> "Sykmelding med reisetilskudd"
         SelvbestemtSituasjon.UtmeldtAaRegisteret -> "Arbeidsforholdet er avsluttet i Aa-registeret"
         SelvbestemtSituasjon.RapporteresIkkeIAaRegisteret -> "Arbeidsforholdet rapporteres ikke i Aa-registeret"
-        SelvbestemtSituasjon.IkkeISaksoversikten -> "Endring av inntektsmelding som ikke ligger i saksoversikten"
+        SelvbestemtSituasjon.IkkeISaksoversikten -> "Du skal endre innsendt inntektsmelding, men den ligger ikke tilgjengelig i saksoversikten"
         SelvbestemtSituasjon.Kontrollundersoekelse -> "Kontrollundersøkelse som varer mer enn 24 timer"
-        SelvbestemtSituasjon.IngenPasser -> "Ingen av situasjonene passet"
+        SelvbestemtSituasjon.IngenPasser -> "Ingen av situasjonene passer"
         SelvbestemtSituasjon.ArbeidIHelg -> "Arbeid i helg"
-        SelvbestemtSituasjon.TilbakeEtterPermitering -> "Tilbake etter permittering"
+        SelvbestemtSituasjon.TilbakeEtterPermittering -> "Tilbake etter permittering"
     }
