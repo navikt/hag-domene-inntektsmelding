@@ -9,6 +9,7 @@ import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.collections.shouldNotBeEmpty
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
+import io.kotest.matchers.string.shouldNotContain
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.MissingFieldException
 import kotlinx.serialization.json.jsonObject
@@ -19,6 +20,7 @@ import no.nav.helsearbeidsgiver.domene.inntektsmelding.v1.Naturalytelse
 import no.nav.helsearbeidsgiver.domene.inntektsmelding.v1.RedusertLoennIAgp
 import no.nav.helsearbeidsgiver.domene.inntektsmelding.v1.Refusjon
 import no.nav.helsearbeidsgiver.domene.inntektsmelding.v1.RefusjonEndring
+import no.nav.helsearbeidsgiver.domene.inntektsmelding.v1.SelvbestemtSituasjon
 import no.nav.helsearbeidsgiver.domene.inntektsmelding.v1.Tariffendring
 import no.nav.helsearbeidsgiver.domene.inntektsmelding.v1.TestData
 import no.nav.helsearbeidsgiver.domene.inntektsmelding.v1.til
@@ -644,6 +646,24 @@ class SkjemaInntektsmeldingSelvbestemtTest :
 
                 val im = json.fromJson(SkjemaInntektsmeldingSelvbestemt.serializer())
                 im.flereArbeidsforhold shouldBe TestData.flereArbeidsforhold
+            }
+
+            test(SkjemaInntektsmeldingSelvbestemt::selvbestemtSituasjon.name) {
+                val skjema = fulltSkjema().copy(selvbestemtSituasjon = SelvbestemtSituasjon.PapirSoeknad)
+
+                val json = skjema.toJson(SkjemaInntektsmeldingSelvbestemt.serializer()).toString()
+                json shouldContain "\"selvbestemtSituasjon\":\"PapirSoeknad\""
+
+                val im = json.fromJson(SkjemaInntektsmeldingSelvbestemt.serializer())
+                im.selvbestemtSituasjon shouldBe SelvbestemtSituasjon.PapirSoeknad
+            }
+
+            test("${SkjemaInntektsmeldingSelvbestemt::selvbestemtSituasjon.name} mangler i gammel JSON") {
+                val json = fulltSkjema().toJson(SkjemaInntektsmeldingSelvbestemt.serializer()).toString()
+                json shouldNotContain SkjemaInntektsmeldingSelvbestemt::selvbestemtSituasjon.name
+
+                val im = json.fromJson(SkjemaInntektsmeldingSelvbestemt.serializer())
+                im.selvbestemtSituasjon shouldBe null
             }
         }
     })

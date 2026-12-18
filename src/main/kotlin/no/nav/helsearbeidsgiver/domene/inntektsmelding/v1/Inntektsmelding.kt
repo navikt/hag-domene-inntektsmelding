@@ -76,24 +76,28 @@ data class Inntektsmelding(
             override val id: UUID,
             @EncodeDefault
             val flereArbeidsforhold: FlereArbeidsforhold? = null,
+            val selvbestemtSituasjon: SelvbestemtSituasjon? = null,
         ) : Type()
 
         @Serializable
         @SerialName("Fisker")
         data class Fisker(
             override val id: UUID,
+            val selvbestemtSituasjon: SelvbestemtSituasjon? = null,
         ) : Type()
 
         @Serializable
         @SerialName("UtenArbeidsforhold")
         data class UtenArbeidsforhold(
             override val id: UUID,
+            val selvbestemtSituasjon: SelvbestemtSituasjon? = null,
         ) : Type()
 
         @Serializable
         @SerialName("Behandlingsdager")
         data class Behandlingsdager(
             override val id: UUID,
+            val selvbestemtSituasjon: SelvbestemtSituasjon? = null,
         ) : Type()
     }
 }
