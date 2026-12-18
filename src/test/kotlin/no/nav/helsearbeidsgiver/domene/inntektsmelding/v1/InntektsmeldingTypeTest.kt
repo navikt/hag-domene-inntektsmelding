@@ -40,23 +40,5 @@ class InntektsmeldingTypeTest :
 
                 forespurtEkstern.avsenderSystem shouldBe eksterntAvsenderSystem
             }
-
-            withData(
-                nameFn = { "${it::class.simpleName} har ikke selvbestemt situasjon" },
-                Inntektsmelding.Type.Forespurt(UUID.randomUUID()),
-                Inntektsmelding.Type.ForespurtEkstern(UUID.randomUUID(), _avsenderSystem = AvsenderSystem.nav),
-            ) {
-                it.selvbestemtSituasjon shouldBe null
-            }
-
-            withData(
-                nameFn = { "${it::class.simpleName} har selvbestemt situasjon" },
-                Inntektsmelding.Type.Selvbestemt(UUID.randomUUID(), selvbestemtSituasjon = SelvbestemtSituasjon.PapirSoeknad),
-                Inntektsmelding.Type.Fisker(UUID.randomUUID(), SelvbestemtSituasjon.PapirSoeknad),
-                Inntektsmelding.Type.UtenArbeidsforhold(UUID.randomUUID(), SelvbestemtSituasjon.PapirSoeknad),
-                Inntektsmelding.Type.Behandlingsdager(UUID.randomUUID(), SelvbestemtSituasjon.PapirSoeknad),
-            ) {
-                it.selvbestemtSituasjon shouldBe SelvbestemtSituasjon.PapirSoeknad
-            }
         }
     })

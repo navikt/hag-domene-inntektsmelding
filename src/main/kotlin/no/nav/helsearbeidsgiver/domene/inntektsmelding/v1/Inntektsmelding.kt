@@ -34,9 +34,6 @@ data class Inntektsmelding(
         open val avsenderSystem: AvsenderSystem
             get() = AvsenderSystem.nav
 
-        open val selvbestemtSituasjon: SelvbestemtSituasjon?
-            get() = null
-
         fun harFlereArbeidsforhold(): Boolean =
             when (this) {
                 is Forespurt -> flereArbeidsforhold != null
@@ -79,28 +76,28 @@ data class Inntektsmelding(
             override val id: UUID,
             @EncodeDefault
             val flereArbeidsforhold: FlereArbeidsforhold? = null,
-            override val selvbestemtSituasjon: SelvbestemtSituasjon? = null,
+            val selvbestemtSituasjon: SelvbestemtSituasjon? = null,
         ) : Type()
 
         @Serializable
         @SerialName("Fisker")
         data class Fisker(
             override val id: UUID,
-            override val selvbestemtSituasjon: SelvbestemtSituasjon? = null,
+            val selvbestemtSituasjon: SelvbestemtSituasjon? = null,
         ) : Type()
 
         @Serializable
         @SerialName("UtenArbeidsforhold")
         data class UtenArbeidsforhold(
             override val id: UUID,
-            override val selvbestemtSituasjon: SelvbestemtSituasjon? = null,
+            val selvbestemtSituasjon: SelvbestemtSituasjon? = null,
         ) : Type()
 
         @Serializable
         @SerialName("Behandlingsdager")
         data class Behandlingsdager(
             override val id: UUID,
-            override val selvbestemtSituasjon: SelvbestemtSituasjon? = null,
+            val selvbestemtSituasjon: SelvbestemtSituasjon? = null,
         ) : Type()
     }
 }
